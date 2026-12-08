@@ -4,14 +4,12 @@ set -e
 # Refuse to start a public site on the default admin password.
 : "${ADMIN_PASSWORD:?Set the ADMIN_PASSWORD environment variable}"
 
-# Laravel wants a "base64:" key; hosts that generate secrets omit the prefix.
-case "$APP_KEY" in
-    base64:*) ;;
-    "") APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')" ;;
-    *) APP_KEY="base64:$APP_KEY" ;;
-esac
-export APP_KEY
-export APP_URL="${APP_URL:-${RENDER_EXTERNAL_URL:-http://localhost}}"
+# Without an APP_KEY from the host, use the one generated when the image was built,
+# so every instance of a deployment can read the same cookies.
+export APP_KEY="${APP_KEY:-$(cat /etc/app_key)}"
+if [ -n "$VERCEL_PROJECT_PRODUCTION_URL" ]; then
+    export APP_URL="${APP_URL:-https://$VERCEL_PROJECT_PRODUCTION_URL}"
+fi
 
 # Demo database: rebuilt whenever the container starts from scratch.
 touch database/database.sqlite

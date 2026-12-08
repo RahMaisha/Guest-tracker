@@ -15,12 +15,13 @@ php artisan serve
 
 Local sign-in after seeding: `admin@example.com` / `admin1234` (set `ADMIN_PASSWORD` to override).
 
-## Deploy on Render
+## Deploy on Vercel
 
-1. In Render, choose **New > Blueprint** and connect this repository.
-2. Enter an `ADMIN_PASSWORD` when asked.
+1. Import this repository in Vercel. It builds `Dockerfile.vercel` (Container Runtime, beta).
+2. Under **Settings > Environment Variables**, add `ADMIN_PASSWORD`, then redeploy.
 3. Sign in as `admin@example.com` with that password.
 
-The free plan is a demo only: the database is erased whenever the service restarts or sleeps.
+This is a demo only: the database is a file inside the container and is erased whenever
+the instance stops, including after a few idle minutes.
 
 Staff and company names in this repository are made-up sample data.
