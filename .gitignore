@@ -1,0 +1,38 @@
+# Dependencies and builds
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+
+# Secrets and server-only files
+.env
+.env.*
+!.env.example
+/public/setup.php
+/SETUP.md
+
+# Local data, logs, caches
+*.log
+*.sqlite
+*.sql
+/storage/app/*
+!/storage/app/public/
+/storage/app/public/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+/storage/logs/*
+!/storage/**/.gitignore
+/bootstrap/cache/*.php
+.phpunit.result.cache
+
+# Internal notes and archives
+/docs/
+*.zip
+
+# Editors and tools
+/.idea/
+/.vscode/
+/.claude/
